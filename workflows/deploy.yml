@@ -8,7 +8,7 @@ on:
 
 # Права, которые получает workflow в этом репозитории
 permissions:
-  contents: read        # читать репозиторий (нужно checkout)
+  contents: read, write        # читать репозиторий (нужно checkout)
   pages: write          # записывать артефакт Pages / запускать деплой
   id-token: write       # выпускать OIDC-токен для аутентификации деплоя
 

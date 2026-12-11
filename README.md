@@ -1,4 +1,4 @@
 # AUTOMATING-PROJECT-DEPLOYMENT-USING-GITHUB-ACTIONS-CI-CD-
 Автодеплой через GitHub Actions - лабораторная работа 6. ГУАП. 2026, 1 семестр.
 
-![Deploy](https://github.com/123kir/AUTOMATING-PROJECT-DEPLOYMENT-USING-GITHUB-ACTIONS-CI-CD-/actions/workflows/deploy.yml/badge.svg?branch=main)
+![Deploy static site](https://github.com/123kir/AUTOMATING-PROJECT-DEPLOYMENT-USING-GITHUB-ACTIONS-CI-CD-/actions/workflows/deploy.yml/badge.svg?branch=main)

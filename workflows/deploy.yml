@@ -8,7 +8,7 @@ on:
 
 # Права, которые получает workflow в этом репозитории
 permissions:
-  contents: read, write        # читать репозиторий (нужно checkout)
+  contents: read        # читать репозиторий (нужно checkout)
   pages: write          # записывать артефакт Pages / запускать деплой
   id-token: write       # выпускать OIDC-токен для аутентификации деплоя
 
@@ -27,25 +27,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Добавление build-шага в CI/CD: автоматическая подстановка даты и короткого SHA коммита в футер сайта перед публикацией
-        - name: Inject build info
-        run: |
-          BUILD_DATE=$(date +'%d.%m.%Y %H:%M')
-          SHORT_SHA=${GITHUB_SHA::7}
-          sed -i "s|__BUILD_INFO__|Сборка #${GITHUB_RUN_NUMBER} от ${BUILD_DATE}, commit ${SHORT_SHA}|g" index.html
-
-      # 3. Настроить GitHub Pages для репозитория (проверка publish-прав, конфигурация)
+      # 2. Настроить GitHub Pages для репозитория (проверка publish-прав, конфигурация)
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      # 4. Упаковать содержимое корня репозитория ('.') в артефакт Pages и загрузить его.
+      # 3. Упаковать содержимое корня репозитория ('.') в артефакт Pages и загрузить его.
       #    Собирается именно то, что лежит в корне — сборки в этом workflow нет.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
 
-      # 5. Развернуть загруженный артефакт на Pages; id нужен, чтобы шаг 3-сторонний
+      # 4. Развернуть загруженный артефакт на Pages; id нужен, чтобы шаг 3-сторонний
       #    вывод page_url попал в steps.deployment.outputs (используется в environment.url)
       - name: Deploy to GitHub Pages
         id: deployment

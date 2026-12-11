@@ -1,0 +1,45 @@
+# Workflow: публикация статического сайта на GitHub Pages
+name: Deploy static site
+
+on:
+  # Запуск при каждом push в ветку main (другие ветки и PR не триггерят)
+  push:
+    branches: [ main ]
+
+# Права, которые получает workflow в этом репозитории
+permissions:
+  contents: read        # читать репозиторий (нужно checkout)
+  pages: write          # записывать артефакт Pages / запускать деплой
+  id-token: write       # выпускать OIDC-токен для аутентификации деплоя
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest   # свежий официальный Linux-раннер
+
+    # Публикация идёт в именованное окружение github-pages:
+    # в интерфейсе Actions появляется ссылка на сайт, работают protection rules
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}   # URL берётся из результата шага деплоя
+
+    steps:
+      # 1. Скачать репозиторий на раннер — без этого файлов сайта нет в рабочей директории
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Настроить GitHub Pages для репозитория (проверка publish-прав, конфигурация)
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # 3. Упаковать содержимое корня репозитория ('.') в артефакт Pages и загрузить его.
+      #    Собирается именно то, что лежит в корне — сборки в этом workflow нет.
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      # 4. Развернуть загруженный артефакт на Pages; id нужен, чтобы шаг 3-сторонний
+      #    вывод page_url попал в steps.deployment.outputs (используется в environment.url)
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

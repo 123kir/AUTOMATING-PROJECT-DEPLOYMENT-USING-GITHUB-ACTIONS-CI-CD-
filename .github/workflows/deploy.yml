@@ -27,12 +27,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-       # 2. Добавление build-шага в CI/CD: автоматическая подстановка даты и короткого SHA коммита в футер сайта перед публикацией
-      - name: Inject build info
-        run: |
-          grep -q "__BUILD_INFO__" index.html || { echo "Placeholder __BUILD_INFO__ not found"; exit 1; }
-          BUILD_INFO="$(date -u +'%Y-%m-%d %H:%M UTC') / ${GITHUB_SHA::7}"
-          sed -i "s|__BUILD_INFO__|${BUILD_INFO}|g" index.html
+       
 
       # 3. Настроить GitHub Pages для репозитория (проверка publish-прав, конфигурация)
       - name: Setup Pages
